@@ -1,0 +1,14 @@
+农业 irrigation_system 灌溉系统 food_storage_site 食物储藏设施
+工程 drinking_water_supply_system 供水系统 mines_or_quarry 矿山或采石场
+交通 road 道路 bridge 桥梁 canal 运河 port 港口
+信息 mnemonic_device 记忆辅助工具 nonwritten_record 非文字记录 written_record 文字记录 script 文字系统 non_phonetic_writing 非表音文字 phonetic_alphabetic_writing 表音字母文字 lists_tables_and_classification 清单表格与分类 practical_literature 实用文献 scientific_literature 科学文献
+天文 calendar 历法
+交易 market 市场 trading_emporia 商贸中心 precious_metal 贵金属货币 foreign_coin 外来铸币 indigenous_coin 本地铸币 paper_currency 纸币 debt_and_credit_structure 债务与信用体系
+通信 courier 信使 postal_station 驿站 general_postal_service 公共邮政
+计量 length_measurement_system 长度计量 area_measurement_system 面积计量 volume_measurement_system 容量计量 weight_measurement_system 重量计量 time_measurement_system 时间计量 geometrical_measurement_system 几何测量
+军事材料 copper 军用铜 bronze 军用青铜 iron 军用铁 steel 军用钢
+武器 javelin 标枪 atlatl 投矛器 sling 投石索 self_bow 单体弓 composite_bow 复合弓 crossbow 弩 tension_siege_engine 张力式攻城器械 sling_siege_engine 抛石攻城器械 gunpowder_siege_artillery 火药攻城火炮 handheld_firearm 手持火器 war_club 战棍 battle_axe 战斧 dagger 匕首 sword 刀剑 spear 矛 polearm 长柄兵器
+军用动物 dog 犬 donkey 驴 horse 马 camel 骆驼 elephant 象
+防具 wood_bark_etc 木质或树皮防具 leather_cloth 皮革或布质防具 shield 盾 helmet 头盔 breastplate 胸甲 limb_protection 四肢防护 scaled_armor 鳞甲 laminar_armor 带状甲 plate_armor 板甲 chainmail 锁子甲
+军用船舶 small_vessels_canoes_etc 小艇或独木舟 merchant_ships_pressed_into_service 征用商船 specialized_military_vessel 专用军舰
+防御工程 settlements_in_a_defensive_position 据险聚落 wooden_palisade 木栅 earth_rampart 土垒 ditch 壕沟 moat 护城河 stone_walls_non_mortared 干砌石墙 stone_walls_mortared 灰浆石墙 fortified_camp 设防营地 complex_fortification 复合防御工事 modern_fortification 近代防御工事

@@ -1,0 +1,11 @@
+qid|field|year|precision|selected|source
+Q935|death|1726|source|0|pantheon
+Q935|death|1727|gregorian|1|newton
+Q7192|birth|-258|source|0|pantheon
+Q7192|birth|-259|year|1|qinlife
+Q7333|birth|1387|source|0|pantheon
+Q7333|birth|1371|year|1|zhengdob
+Q7333|death|1433|disputed|1|zheng1433
+Q7333|death|1435|disputed|0|zheng1435
+Q211483|birth|1000|source|0|pantheon
+Q211483|birth|971|approx|1|raj

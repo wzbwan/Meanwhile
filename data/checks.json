@@ -1,0 +1,36 @@
+{
+  "source": 76,
+  "polity": 626,
+  "territory": 13246,
+  "crosswalk": 5786,
+  "observation": 57465,
+  "technology": 82,
+  "technology_evidence": 29564,
+  "valid_evidence": 29560,
+  "person": 54874,
+  "event": 20349,
+  "city": 2044,
+  "population": 10350,
+  "gazetteer": 34965,
+  "story": 45,
+  "region": 20,
+  "review": 4941,
+  "event_categories": {
+    "battle": 13712,
+    "earthquake": 6637
+  },
+  "map_layers": {
+    "aggregate": 1365,
+    "base": 11504,
+    "relation": 377
+  },
+  "review_groups": {
+    "Luxury goods": 4,
+    "Social complexity": 18,
+    "Warfare": 3,
+    "person": 1787,
+    "polity": 1,
+    "territory": 3128
+  },
+  "verified_slices": 13
+}

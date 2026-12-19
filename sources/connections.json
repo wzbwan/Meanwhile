@@ -1,0 +1,5 @@
+{
+ "region_person":{"song":["Q7475","Q319618","Q7477"],"liao":["Q5000"],"korea":["Q493736"],"japan":["Q374087"],"ghazna":["Q189271","Q11826"],"iraq":["Q284427"],"chola":["Q211483"],"byz":["Q41833"],"egypt":["Q342137","Q454016","Q11104"],"england":["Q134128"],"rus":["Q188943"]},
+ "region_story":{"song":["wang","notes","office","issue"],"byz":["bulgaria"],"england":["penny"],"egypt":["hakim"],"newfoundland":["wood"],"andes":["tiwanaku"],"korea":["korea-print"]},
+ "story_person":{"darius":["Q44387"],"unify":["Q7192"],"trajan":["Q1425"],"east-han":["Q7280"],"tang":["Q9746","Q7071"],"wang":["Q319618"],"penny":["Q134128"],"hakim":["Q342137"],"bulgaria":["Q41833"],"fleet":["Q7333"],"timur":["Q8462"],"taino":["Q7322"],"agra":["Q83672"],"qing":["Q310453"],"sarajevo":["Q43063","Q80492"]}
+}

@@ -1,0 +1,7 @@
+# 北宋开封插画
+
+[开封插画](../public/images/kaifeng.png) 由内置 Imagegen 生成，仅作为北宋卡片的氛围插图。建筑、桥梁、衣着和河道均不作为复原依据。
+
+## 生成提示词
+
+Use case: historical-scene. Produce ONE very wide and detailed historical painting, edge-to-edge, 2.65:1 panoramic landscape ratio, for a small editorial illustration in a premium Chinese world-history atlas. Northern Song Kaifeng 汴京 at dawn near the Bian River around 1021. Evocative meticulous traditional blue-green and warm golden ochre Chinese handscroll fine line painting on warm antique silk, painterly, elegant ink work, muted mineral blues and dusty verdigris, visibly textured layered washes. Middle-right a gorgeous prominent main traditional early Song Chinese riverside gate tower with majestic 3 tiered black blue tiled sweeping roofs, ochre walls & red wooden beams, dark silhouette against a luminous warm pale peach misty sky with distant low city and roofs and one small pagoda. Middle left, a graceful wooden arched bridge full of tiny travelers over river, several clearly visible picturesque traditional wooden Chinese merchant junks with tall cream sails on river and detailed wooden row houses lining canal. Foreground near dark lower edge silhouettes of willow trees. Emphasize beautiful contrast between sunlit gold mist and deep ink blue, details readable as small landscape banner. All key subjects across the middle horizontal band with some sky margin. Historically plausible modest scale urban vista, flat northern plains. Absolutely no text, annotations, borders, seals, stamps, signage, lettering, white margins, or UI.

@@ -1,0 +1,11 @@
+{
+"clio":["Seshat · Cliopatria","https://github.com/Seshat-Global-History-Databank/cliopatria","CC BY 4.0"],
+"polaris":["Seshat · Polaris 2026","https://github.com/Seshat-Global-History-Databank/build_polaris_dataset/blob/main/Polaris2026.xlsx","公共数据 CC BY-SA 4.0，见 https://seshat-db.com/terms/current/"],
+"pantheon":["Pantheon 2.0 · 2025 Person Dataset","https://pantheon.world/data/datasets","站点标注 CC BY-SA 4.0，分发前复核文件条款"],
+"battle":["Tristan Hotham · Every battle in history / Wikidata","https://github.com/Tristan-Hotham/every-battle","CC BY 4.0"],
+"noaa":["NOAA NCEI/WDS · Global Significant Earthquake Database","https://doi.org/10.7289/V5TD9V7K","按 NOAA 元数据引用，核对第三方限制"],
+"pleiades":["Pleiades · Gazetteer of Ancient Places","https://pleiades.stoa.org/downloads","CC BY 3.0，保留作者及地点编号"],
+"chandler":["Reba et al. · Chandler Population Data","https://doi.org/10.6084/m9.figshare.2059494","Figshare 元数据未标明，本地研究，分发前核查"],
+"modelskiAncient":["Reba et al. · Modelski Ancient Period Data","https://doi.org/10.6084/m9.figshare.2059497","Figshare 元数据未标明，本地研究，分发前核查"],
+"modelskiModern":["Reba et al. · Modelski Modern Period Data","https://doi.org/10.6084/m9.figshare.2059500","Figshare 元数据未标明，本地研究，分发前核查"]
+}
