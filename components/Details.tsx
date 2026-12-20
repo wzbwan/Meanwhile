@@ -21,13 +21,15 @@ export const sources = {
   quakes: 'https://doi.org/10.7289/V5TD9V7K',
   battles: 'https://github.com/Tristan-Hotham/every-battle',
 }
-function useQuery<T>(path: string) {
+export function useQuery<T>(path: string) {
   const [result, setResult] = useState<{ url: string; data?: T }>()
   useEffect(() => {
     if (!path) return
     const abort = new AbortController()
     get<T>(path, abort.signal)
-      .then((data) => setResult({ url: path, data }))
+      .then((data) => {
+        if (!abort.signal.aborted) setResult({ url: path, data })
+      })
       .catch(() => {
         if (!abort.signal.aborted) setResult({ url: path })
       })
@@ -222,7 +224,7 @@ function Entry({ story, year }: { story: Story; year: number }) {
     <article>
       <h4>
         <ScrollText />
-        {storyDate(story, year)}
+        {storyDate(story, year)} · {story.place}
       </h4>
       <strong>{story.title}</strong>
       <p>
@@ -241,20 +243,32 @@ type Props = {
   starred: boolean
   star: () => void
   step: (d: number) => void
+  archive: () => void
   index: number
   count: number
 }
-export default function Details({ item, data, close, star, starred, step, index, count }: Props) {
+export default function Details({
+  item,
+  data,
+  close,
+  star,
+  starred,
+  step,
+  index,
+  count,
+  archive,
+}: Props) {
   const [tab, setTab] = useState('概览')
   const { area, region, story, event } = item
-  const song = region?.id === 'song'
+  const song = region?.id === 'song' && region.slice === 1021
   const related = useMemo(
     () => data.stories.filter((s) => region?.stories.includes(s.id)),
     [region, data],
   )
-  const primary = related.find((s) => s.kind === 'year' && s.start_year === data.year)
-  const secondary = related.find((s) => s.kind === 'context')
-  const rest = related.filter((s) => s !== primary && s !== secondary)
+  const primary = related.find(
+    (s) => region?.local_stories.includes(s.id) && s.kind === 'year' && s.start_year === data.year,
+  )
+  const rest = related.filter((s) => s !== primary)
   const refs = [
     ...(region?.references || []),
     ...(story?.references || []),
@@ -276,7 +290,7 @@ export default function Details({ item, data, close, star, starred, step, index,
           : 'NOAA 全球显著地震目录 · ' + event.id,
       id: event.id,
     })
-  const title = region?.id === 'liao' ? '辽朝' : item.title
+  const title = region?.id === 'liao' && region.slice === 1021 ? '辽朝' : item.title
   const info = song
     ? '宋真宗 · 天禧五年'
     : region?.name ||
@@ -300,7 +314,7 @@ export default function Details({ item, data, close, star, starred, step, index,
         </div>
         <div className="titleline">
           <h2 className={title.length > 8 ? 'long' : ''}>{title}</h2>
-          {region && (
+          {region && region.slice !== null && (
             <span className="place">
               <MapPin size={14} />
               {region.place}
@@ -315,6 +329,11 @@ export default function Details({ item, data, close, star, starred, step, index,
             {t}
           </button>
         ))}
+        {region && (
+          <button className="archive-open" onClick={archive}>
+            地方档案
+          </button>
+        )}
       </div>
       <section className="contents" key={tab}>
         {tab === '同期人物' ? (
@@ -328,37 +347,21 @@ export default function Details({ item, data, close, star, starred, step, index,
               <article>
                 <h4>
                   <Landmark />
-                  时代背景
+                  {region.slice === null ? '地点索引' : '时代背景'}
                 </h4>
-                {secondary ? (
-                  <>
-                    <strong>{secondary.title}</strong>
-                    <p>{secondary.detail}</p>
-                  </>
-                ) : (
-                  <p>
-                    {region.context}
-                    {region.evidence}
-                  </p>
-                )}
+                <p>
+                  {region.context}
+                  {region.evidence}
+                </p>
               </article>
             )}
 
             {rest.length > 0 && (
               <details>
                 <summary>
-                  相关纪事 · {rest.length + (secondary ? 1 : 0)}
+                  相关纪事 · {rest.length}
                   <ChevronDown size={14} />
                 </summary>
-                {secondary && region && (
-                  <article>
-                    <h4>
-                      <MapPin />
-                      城市一瞥
-                    </h4>
-                    <p>{region.evidence}</p>
-                  </article>
-                )}
                 {rest.map((s) => (
                   <Entry key={s.id} year={data.year} story={s} />
                 ))}
@@ -412,19 +415,21 @@ export default function Details({ item, data, close, star, starred, step, index,
                 )}
               </article>
             )}
-            <details>
-              <summary>
-                <BookOpen size={15} />
-                资料来源
-                <ChevronDown size={14} />
-              </summary>
-              {Array.from(new Map(refs.map((r) => [r.id, r])).values()).map((r) => (
-                <a key={r.url} href={r.url} target="_blank" rel="noreferrer" className="ref">
-                  {r.title}
-                  <ArrowUpRight size={14} />
-                </a>
-              ))}
-            </details>
+            {refs.length > 0 && (
+              <details>
+                <summary>
+                  <BookOpen size={15} />
+                  资料来源
+                  <ChevronDown size={14} />
+                </summary>
+                {Array.from(new Map(refs.map((r) => [r.id, r])).values()).map((r) => (
+                  <a key={r.url} href={r.url} target="_blank" rel="noreferrer" className="ref">
+                    {r.title}
+                    <ArrowUpRight size={14} />
+                  </a>
+                ))}
+              </details>
+            )}
           </>
         )}
       </section>

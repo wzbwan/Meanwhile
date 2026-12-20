@@ -27,6 +27,7 @@ import type { Flight, Layers } from '../components/Globe'
 import Details, { Compare, People, sources } from '../components/Details'
 import Timeline from '../components/Timeline'
 import Stars from '../components/Stars'
+import PlaceArchive from '../components/PlaceArchive'
 
 const Globe = dynamic(() => import('../components/Globe'), { ssr: false })
 const home: Flight = { lon: 94, lat: 29, zoom: 1 }
@@ -39,8 +40,8 @@ const empty: Atlas = {
   people_count: 0,
   profiles: [],
 }
-type Modal = '同期对比' | '我的收藏' | '探索目录' | '关于同时代' | '跳转年份'
-type Saved = { year: number; key: string; title: string; place: string }
+type Modal = '同期对比' | '我的收藏' | '探索目录' | '关于同时代' | '跳转年份' | '地方档案'
+type Saved = { year: number; key: string; title: string; place: string; placeId?: string }
 function Logo() {
   return (
     <div className="logo">
@@ -89,6 +90,7 @@ export default function Page() {
   const zoom = useRef<(n: number) => void>(() => {})
   const [retry, retryLoad] = useState(0)
   const pending = useRef<string>('')
+  const tracking = useRef('')
   const view = useMemo(() => itemsFor(data.year === year ? data : empty), [data, year])
   const active = view.items.find((p) => p.key === selected)
   const starred = saved.some((s) => s.year === data.year && s.key === selected)
@@ -100,6 +102,7 @@ export default function Page() {
     setYearInput(String(year))
   }
   function choose(p: Item) {
+    tracking.current = p.region?.place_id || ''
     select(p.key)
     fly({ lon: p.lon, lat: p.lat })
     show()
@@ -139,16 +142,21 @@ export default function Page() {
   }, [])
   useEffect(() => {
     const controller = new AbortController()
-    get<Atlas>('year/' + year, controller.signal)
+    const pin = tracking.current
+    const track = pin && (year < 1000 || year > 1150) ? '?track=' + encodeURIComponent(pin) : ''
+    get<Atlas>('year/' + year + track, controller.signal)
       .then((result) => {
         if (controller.signal.aborted) return
         setData(result)
         setLoading(false)
+        const retained = result.regions.find((r) => r.place_id === pin)
         if (pending.current) {
           const obj = itemsFor(result).items.find((i) => i.key === pending.current)
           pending.current = ''
           if (obj) choose(obj)
-        } else if (year === 1021) {
+        } else if (retained) {
+          select('r' + retained.id)
+        } else if (year >= 1000 && year <= 1150) {
           select('rsong')
           fly({ ...home })
         } else {
@@ -171,7 +179,16 @@ export default function Page() {
     if (!active || loading || error) return
     const list = starred
       ? saved.filter((s) => s.year !== year || s.key !== selected)
-      : [{ title: active.title, key: active.key, place: active.place, year }, ...saved]
+      : [
+          {
+            title: active.title,
+            key: active.key,
+            place: active.place,
+            placeId: active.region?.place_id,
+            year,
+          },
+          ...saved,
+        ]
     setSaved(list)
     try {
       localStorage.setItem('meanwhile-stars', JSON.stringify(list))
@@ -182,12 +199,22 @@ export default function Page() {
   const listed = view.items.filter(
     (p) =>
       (filter === '全部' || p.type === filter) &&
-      [p.title, p.place, p.region?.name, p.area?.name, p.area?.name_zh, p.story?.topic]
+      [
+        p.title,
+        p.place,
+        p.region?.name,
+        p.region?.aliases.join(' '),
+        p.area?.name,
+        p.area?.name_zh,
+        p.story?.topic,
+      ]
         .join(' ')
         .toLowerCase()
         .includes(search.toLowerCase().trim()),
   )
   function reset() {
+    tracking.current = ''
+    pending.current = ''
     if (year === 1021) {
       select('rsong')
       fly({ ...home })
@@ -196,6 +223,17 @@ export default function Page() {
       go(1021)
       show()
     }
+  }
+  function visit(key: string, targetYear: number, placeId?: string) {
+    const item = targetYear === year && view.items.find((i) => i.key === key)
+    if (item) return choose(item)
+    pending.current = key
+    tracking.current = placeId || ''
+    setLoading(true)
+    setError(false)
+    if (targetYear === year) retryLoad((v) => v + 1)
+    else go(targetYear)
+    show()
   }
   return (
     <main>
@@ -212,6 +250,10 @@ export default function Page() {
           <button className={modal === '同期对比' ? 'on' : ''} onClick={() => show('同期对比')}>
             <Columns2 />
             同期对比
+          </button>
+          <button className={modal === '地方档案' ? 'on' : ''} onClick={() => show('地方档案')}>
+            <BookOpen />
+            地方档案
           </button>
           <button className={modal === '我的收藏' ? 'on' : ''} onClick={() => show('我的收藏')}>
             <Bookmark />
@@ -311,7 +353,11 @@ export default function Page() {
           key={year + selected}
           data={data}
           item={active}
-          close={() => select('')}
+          close={() => {
+            tracking.current = ''
+            select('')
+          }}
+          archive={() => show('地方档案')}
           starred={starred}
           star={star}
           step={(d) => choose(group[(idx + d + group.length) % group.length])}
@@ -355,7 +401,9 @@ export default function Page() {
           }}
         >
           <section
-            className={'dialog glass ' + (modal === '同期对比' ? 'wide' : '')}
+            className={
+              'dialog glass ' + (modal === '同期对比' ? 'wide' : modal === '地方档案' ? 'archive' : '')
+            }
             role="dialog"
             aria-modal
             aria-label={modal}
@@ -367,6 +415,13 @@ export default function Page() {
               </button>
             </div>
             {modal === '同期对比' && <Compare data={data} view={view} current={active} />}
+            {modal === '地方档案' && (
+              <PlaceArchive
+                initial={active?.region?.place_id}
+                year={year}
+                visit={(region, place, y) => visit('r' + region, y, place)}
+              />
+            )}
             {modal === '探索目录' && (
               <>
                 <div className="filters">
@@ -415,16 +470,7 @@ export default function Page() {
                   <button
                     className="record"
                     key={s.year + s.key}
-                    onClick={() => {
-                      if (s.year === year) {
-                        const item = view.items.find((i) => i.key === s.key)
-                        if (item) choose(item)
-                      } else {
-                        pending.current = s.key
-                        go(s.year)
-                        show()
-                      }
-                    }}
+                    onClick={() => visit(s.key, s.year, s.placeId)}
                   >
                     <span>{yr(s.year)} 年</span>
                     <b>{s.title}</b>

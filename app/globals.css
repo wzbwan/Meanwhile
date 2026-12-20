@@ -1296,6 +1296,10 @@ input[type='number'] {
   }
   .knob span {
     bottom: 20px;
+    pointer-events: none;
+  }
+  .knob.settled span {
+    display: none;
   }
   .yearTick {
     top: 32px;

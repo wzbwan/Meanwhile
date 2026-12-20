@@ -107,7 +107,10 @@ export default function Timeline({
             {yr(v)}
           </div>
         ))}
-        <b className="knob" style={{ left: position(current) * 100 + '%' }}>
+        <b
+          className={'knob' + (preview === undefined ? ' settled' : '')}
+          style={{ left: position(current) * 100 + '%' }}
+        >
           {preview !== undefined || !years.includes(current) ? <span>{epoch(current)}</span> : null}
         </b>
       </div>

@@ -38,11 +38,16 @@ export type Area = {
 type Entry = Pos & { id: string; place: string; people: Person[]; references: Ref[] }
 export type Region = Entry & {
   name: string
+  place_id: string
+  slice: number | null
+  aliases: string[]
+  record_count: number
   territory_id: number | null
   polity_id: string | null
   context: string
   evidence: string
   stories: string[]
+  local_stories: string[]
 }
 export type Story = Entry & {
   slice: number
@@ -105,8 +110,8 @@ export function itemsFor(data: Atlas) {
   const names = new Map<string, string>()
   for (const r of data.regions) {
     const area = data.areas.find((a) => a.id === r.territory_id)
-    const title = shortNames[r.id] || area?.name_zh || r.place
-    if (r.polity_id) names.set(r.polity_id, title)
+    const title = r.slice === null ? r.place : shortNames[r.id] || area?.name_zh || r.place
+    if (r.polity_id && r.slice !== null) names.set(r.polity_id, title)
     items.push({
       key: 'r' + r.id,
       type: '地区',

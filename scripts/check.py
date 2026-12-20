@@ -2,6 +2,7 @@
 import json, sqlite3, hashlib
 from pathlib import Path
 from portable import FULL
+from foundation import check_assets, manifest, verify, report
 from snapshot import D, db, rows, ordinal, year
 
 def count(q,*args):
@@ -27,6 +28,10 @@ for line in (D/'sha256.txt').read_text().splitlines():
     assert hashlib.sha256((D.parent/path).read_bytes()).hexdigest()==digest,path
 assert count('pragma integrity_check')=='ok'
 assert not rows('pragma foreign_key_check')
+verify(db)
+check_assets()
+assert tuple(db.execute("SELECT * FROM atlas_release").fetchone()) == manifest()
+(D/'foundation.json').write_text(json.dumps(report(db),ensure_ascii=False,indent=2)+'\n')
 for table in ['territory','polity','person','event','observation','story']:
     assert not count(f'select count(*) from {table} where start_year=0 or end_year=0 or start_year>end_year'),table
 for table in ['event','region','city','gazetteer','story']:

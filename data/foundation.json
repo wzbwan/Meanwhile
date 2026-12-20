@@ -1,0 +1,156 @@
+{
+  "release": "places-1-5f5838d8f415",
+  "place": 54,
+  "place_name": 41,
+  "place_story": 11,
+  "subject": 35,
+  "claim": 35,
+  "asset": 8,
+  "scene": 0,
+  "anchors": 20,
+  "sources": 28,
+  "coverage": [
+    {
+      "place": "cairo",
+      "topic": "先进器物",
+      "records": 2,
+      "local": 0,
+      "nearby": 2,
+      "context": 0,
+      "images": 1
+    },
+    {
+      "place": "cairo",
+      "topic": "军事",
+      "records": 2,
+      "local": 2,
+      "nearby": 0,
+      "context": 0,
+      "images": 0
+    },
+    {
+      "place": "cairo",
+      "topic": "出行",
+      "records": 2,
+      "local": 1,
+      "nearby": 1,
+      "context": 0,
+      "images": 0
+    },
+    {
+      "place": "cairo",
+      "topic": "城市",
+      "records": 2,
+      "local": 2,
+      "nearby": 0,
+      "context": 0,
+      "images": 0
+    },
+    {
+      "place": "cairo",
+      "topic": "居住",
+      "records": 2,
+      "local": 0,
+      "nearby": 2,
+      "context": 0,
+      "images": 0
+    },
+    {
+      "place": "cairo",
+      "topic": "衣着",
+      "records": 3,
+      "local": 0,
+      "nearby": 1,
+      "context": 2,
+      "images": 3
+    },
+    {
+      "place": "cairo",
+      "topic": "饮食",
+      "records": 3,
+      "local": 0,
+      "nearby": 1,
+      "context": 2,
+      "images": 1
+    },
+    {
+      "place": "kaifeng",
+      "topic": "先进器物",
+      "records": 3,
+      "local": 1,
+      "nearby": 0,
+      "context": 2,
+      "images": 1
+    },
+    {
+      "place": "kaifeng",
+      "topic": "军事",
+      "records": 2,
+      "local": 2,
+      "nearby": 0,
+      "context": 0,
+      "images": 0
+    },
+    {
+      "place": "kaifeng",
+      "topic": "出行",
+      "records": 3,
+      "local": 3,
+      "nearby": 0,
+      "context": 0,
+      "images": 0
+    },
+    {
+      "place": "kaifeng",
+      "topic": "城市",
+      "records": 3,
+      "local": 3,
+      "nearby": 0,
+      "context": 0,
+      "images": 0
+    },
+    {
+      "place": "kaifeng",
+      "topic": "居住",
+      "records": 3,
+      "local": 2,
+      "nearby": 0,
+      "context": 1,
+      "images": 1
+    },
+    {
+      "place": "kaifeng",
+      "topic": "衣着",
+      "records": 2,
+      "local": 2,
+      "nearby": 0,
+      "context": 0,
+      "images": 0
+    },
+    {
+      "place": "kaifeng",
+      "topic": "饮食",
+      "records": 3,
+      "local": 2,
+      "nearby": 0,
+      "context": 1,
+      "images": 1
+    }
+  ],
+  "jump_years": {
+    "kaifeng": [
+      1008,
+      1021,
+      1049,
+      1071
+    ],
+    "cairo": [
+      1013,
+      1017,
+      1021,
+      1087,
+      1125,
+      1136
+    ]
+  }
+}

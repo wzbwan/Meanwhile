@@ -1,0 +1,15 @@
+id|label|kind|anchor|relation|source
+outer|开封外城|城区|kaifeng|part|sg.2
+fringe|开封附郭|城区|kaifeng|part|sg.2
+bian|汴河开封段|水路|kaifeng|part|dream1
+zhou|州桥附近|街区|kaifeng|part|dream2
+song-domain|宋代中国|区域|kaifeng|reference|met44457
+egypt-domain|埃及|区域|cairo|reference|met448649
+damietta|达米埃塔|城市|cairo|reference|met448676
+fustat|福斯塔特|城市|cairo|nearby|houses
+rawda|福斯塔特附近的尼罗河岛|岛屿|cairo|nearby|pgp30831
+alexandria|亚历山大|城市|cairo|reference|pgp5302
+yizhou|益州（成都）|城市|kaifeng|reference|song.1
+fuzhou|抚州地区|区域|kaifeng|reference|wang.1
+muqattam|穆卡塔姆山一带|山地|cairo|nearby|egypt.1
+serdica|塞尔迪卡|城市|constantinople|reference|byz

@@ -1,0 +1,273 @@
+.tabs:has(.archive-open) {
+  gap: 8px;
+  justify-content: space-between;
+}
+.tabs .archive-open {
+  color: #94dacb;
+}
+.dialog.archive {
+  width: min(850px, 95vw);
+  height: min(820px, 90dvh);
+  max-height: 94dvh;
+  gap: 12px;
+  padding-bottom: 16px;
+}
+.archive .modalTop {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 14px;
+}
+.archive .placeTools,
+.stepYear,
+.rangeRow,
+.yearNodes,
+.archiveTopics {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.placeTools {
+  justify-content: space-between;
+}
+.placeTools select {
+  width: 185px;
+  max-width: 40%;
+  font-size: 14px;
+}
+.stepYear strong {
+  font: 600 21px/1.6 var(--song);
+  color: var(--gold);
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+.stepYear button,
+.goPlace {
+  min-height: 36px;
+  padding: 0 6px;
+}
+.stepYear button:disabled {
+  opacity: 0.36;
+}
+.goPlace {
+  color: #9ee3d8;
+}
+.rangeRow {
+  font: 14px Georgia;
+  color: var(--dim);
+  gap: 14px;
+}
+.rangeRow input {
+  height: 20px;
+  min-height: 20px;
+  padding: 0;
+  margin: 0;
+  accent-color: var(--gold);
+  cursor: ew-resize;
+}
+.yearNodes,
+.archiveTopics {
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.yearNodes button,
+.archiveTopics button {
+  color: #c7d3e3;
+  font-size: 13px;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.yearNodes button {
+  color: #9edcd1;
+  font: 15px Georgia;
+  padding: 4px 10px;
+  border: 0;
+  background: #83c8bd0b;
+}
+.yearNodes button:hover,
+.archiveTopics button:hover,
+.yearNodes [aria-pressed='true'],
+.archiveTopics [aria-pressed='true'] {
+  background: #ebcb8b1a;
+  color: var(--gold);
+  border-color: var(--gold);
+}
+.archiveList {
+  overflow: auto;
+  overscroll-behavior: contain;
+  min-height: 0;
+  padding-right: 5px;
+  scrollbar-gutter: stable;
+}
+.archiveList h4 {
+  margin: 16px 0 9px;
+  font-size: 15px;
+  color: var(--gold);
+}
+.archiveNote,
+.archiveText small,
+.archiveCard .limits {
+  color: #aebcce;
+  font-size: 13px;
+  line-height: 1.7;
+}
+.archiveCard {
+  background: #ffffff04;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  margin: 10px 0;
+  padding: 17px 18px;
+}
+.archiveCard figure {
+  width: 32%;
+  margin: 0;
+  flex-shrink: 0;
+}
+.archiveCard img {
+  width: 100%;
+  max-height: 210px;
+  display: block;
+  object-fit: contain;
+  border-radius: 5px;
+  background: #0a111b;
+}
+.archiveCard figcaption {
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--dim);
+  margin-top: 6px;
+}
+.archiveCard a {
+  color: #9edcd1;
+  text-decoration: none;
+}
+.archiveCard a:hover {
+  text-decoration: underline;
+}
+.archiveText {
+  min-width: 0;
+}
+.provenance {
+  color: #a0d6cd;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+}
+.archiveText h3 {
+  font: 600 20px/1.35 var(--song);
+  margin: 6px 0;
+}
+.archiveText p,
+.archiveList .warning {
+  margin: 7px 0;
+  line-height: 1.75;
+}
+.archiveList .warning {
+  color: #f2cb91;
+}
+.evidenceLinks {
+  display: grid;
+  gap: 6px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.evidenceLinks svg {
+  vertical-align: middle;
+}
+@media (min-width: 921px) and (max-width: 1210px) {
+  nav {
+    gap: 16px;
+    left: 48%;
+  }
+  nav button {
+    gap: 6px;
+    font-size: 13px;
+  }
+  .headEnd .search {
+    max-width: 193px;
+  }
+}
+@media (max-width: 780px) {
+  nav {
+    gap: 12px;
+  }
+  .dialog.archive {
+    padding: 15px;
+    gap: 9px;
+  }
+  .archive .modalTop {
+    padding-bottom: 8px;
+  }
+  .archive .placeTools {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .placeTools select {
+    width: 46%;
+    max-width: 46%;
+    font-size: 13px;
+  }
+  .stepYear {
+    gap: 0;
+  }
+  .stepYear strong {
+    font-size: 16px;
+  }
+  .goPlace {
+    font-size: 12px;
+    min-height: 26px;
+    padding: 0;
+  }
+  .yearNodes,
+  .archiveTopics {
+    gap: 4px;
+  }
+  .yearNodes button,
+  .archiveTopics button {
+    padding: 5px 7px;
+    font-size: 12px;
+  }
+  .archiveList {
+    padding-right: 0;
+    scrollbar-gutter: auto;
+  }
+  .archiveCard {
+    display: block;
+    padding: 13px;
+  }
+  .archiveCard figure {
+    width: 100%;
+    margin-bottom: 12px;
+  }
+  .archiveText h3 {
+    font-size: 18px;
+  }
+  .archiveText p {
+    font-size: 13px;
+  }
+}
+@media (max-width: 380px) {
+  nav {
+    gap: 7px;
+  }
+  .headEnd {
+    gap: 2px;
+  }
+  .logo svg {
+    display: none;
+  }
+  .stepYear button {
+    padding: 0 2px;
+  }
+}
+@media (max-height: 570px) {
+  .dialog.archive {
+    overflow: auto;
+  }
+  .archiveList {
+    min-height: 200px;
+    flex-shrink: 0;
+    overflow: visible;
+  }
+}

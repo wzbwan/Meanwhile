@@ -36,6 +36,168 @@
     "terms": "文献索引，中文内容为编辑摘要"
   },
   {
+    "id": "atlas.aqmar",
+    "title": "埃及旅游和文物部 · 阿克马尔清真寺",
+    "url": "https://egymonuments.gov.eg/en/monuments/al-aqmar-mosque",
+    "terms": "文献索引。配图仅按独立素材清单分发。"
+  },
+  {
+    "id": "atlas.dream0",
+    "title": "孟元老《东京梦华录》自序",
+    "url": "https://zh.wikisource.org/zh/%E6%9D%B1%E4%BA%AC%E5%A4%A2%E8%8F%AF%E9%8C%84",
+    "terms": "文献索引。配图仅按独立素材清单分发。"
+  },
+  {
+    "id": "atlas.dream1",
+    "title": "孟元老《东京梦华录》卷一",
+    "url": "https://zh.wikisource.org/zh-hans/%E6%9D%B1%E4%BA%AC%E5%A4%A2%E8%8F%AF%E9%8C%84/%E5%8D%B7%E4%B8%80",
+    "terms": "文献索引。配图仅按独立素材清单分发。"
+  },
+  {
+    "id": "atlas.dream2",
+    "title": "孟元老《东京梦华录》卷二",
+    "url": "https://zh.wikisource.org/zh-hans/%E6%9D%B1%E4%BA%AC%E5%A4%A2%E8%8F%AF%E9%8C%84/%E5%8D%B7%E4%BA%8C",
+    "terms": "文献索引。配图仅按独立素材清单分发。"
+  },
+  {
+    "id": "atlas.dream3",
+    "title": "孟元老《东京梦华录》卷三",
+    "url": "https://zh.wikisource.org/zh-hans/%E6%9D%B1%E4%BA%AC%E5%A4%A2%E8%8F%AF%E9%8C%84/%E5%8D%B7%E4%B8%89",
+    "terms": "文献索引。配图仅按独立素材清单分发。"
+  },
+  {
+    "id": "atlas.dream5",
+    "title": "孟元老《东京梦华录》卷五",
+    "url": "https://zh.wikisource.org/zh-hans/%E6%9D%B1%E4%BA%AC%E5%A4%A2%E8%8F%AF%E9%8C%84/%E5%8D%B7%E4%BA%94",
+    "terms": "文献索引。配图仅按独立素材清单分发。"
+  },
+  {
+    "id": "atlas.earthgate",
+    "title": "开封鼓楼区政府 · 北宋州桥重见天日",
+    "url": "https://www.gulou.gov.cn/kfsglqwz/c00173/pc/content/content_1889528307755978752.html",
+    "terms": "文献索引。配图仅按独立素材清单分发。"
+  },
+  {
+    "id": "atlas.hakimmosque",
+    "title": "埃及旅游和文物部 · 哈基姆清真寺",
+    "url": "https://egymonuments.gov.eg/en/monuments/mosque-of-al-hakim-bi-amr-allah",
+    "terms": "文献索引。配图仅按独立素材清单分发。"
+  },
+  {
+    "id": "atlas.houses",
+    "title": "Archnet · 福斯塔特的法蒂玛时期住宅",
+    "url": "https://next.archnet.org/sites/2179",
+    "terms": "文献索引。配图仅按独立素材清单分发。"
+  },
+  {
+    "id": "atlas.met42458",
+    "title": "The Met · Base of a pillow in the form of a boy · 1991.253.15",
+    "url": "https://www.metmuseum.org/art/collection/search/42458",
+    "terms": "文献索引。配图仅按独立素材清单分发。"
+  },
+  {
+    "id": "atlas.met44457",
+    "title": "The Met · Bowl · 1987.247.4",
+    "url": "https://www.metmuseum.org/art/collection/search/44457",
+    "terms": "文献索引。配图仅按独立素材清单分发。"
+  },
+  {
+    "id": "atlas.met447258",
+    "title": "The Met · Fragment of a Bowl · 20.120.192",
+    "url": "https://www.metmuseum.org/art/collection/search/447258",
+    "terms": "文献索引。配图仅按独立素材清单分发。"
+  },
+  {
+    "id": "atlas.met448062",
+    "title": "The Met · Textile Fragment · 27.170.18",
+    "url": "https://www.metmuseum.org/art/collection/search/448062",
+    "terms": "文献索引。配图仅按独立素材清单分发。"
+  },
+  {
+    "id": "atlas.met448649",
+    "title": "The Met · Tiraz Fragment · 31.106.66",
+    "url": "https://www.metmuseum.org/art/collection/search/448649",
+    "terms": "文献索引。配图仅按独立素材清单分发。"
+  },
+  {
+    "id": "atlas.met448676",
+    "title": "The Met · Part of a Garment · 32.96",
+    "url": "https://www.metmuseum.org/art/collection/search/448676",
+    "terms": "文献索引。配图仅按独立素材清单分发。"
+  },
+  {
+    "id": "atlas.met452074",
+    "title": "The Met · Bowl with Griffin · 1970.23",
+    "url": "https://www.metmuseum.org/art/collection/search/452074",
+    "terms": "文献索引。配图仅按独立素材清单分发。"
+  },
+  {
+    "id": "atlas.met51076",
+    "title": "The Met · Tea Bowl with Hare’s-Fur Decoration · 29.100.227",
+    "url": "https://www.metmuseum.org/art/collection/search/51076",
+    "terms": "文献索引。配图仅按独立素材清单分发。"
+  },
+  {
+    "id": "atlas.nasr",
+    "title": "埃及旅游和文物部 · 胜利门",
+    "url": "https://egymonuments.gov.eg/en/monuments/bab-al-nasr/",
+    "terms": "文献索引。配图仅按独立素材清单分发。"
+  },
+  {
+    "id": "atlas.pgp30831",
+    "title": "普林斯顿藏经库项目 · 尼罗河岛灌渠租约",
+    "url": "https://geniza.princeton.edu/en/documents/30831/",
+    "terms": "文献索引。配图仅按独立素材清单分发。"
+  },
+  {
+    "id": "atlas.pgp3243",
+    "title": "普林斯顿藏经库项目 · 一段中断的水路行程",
+    "url": "https://geniza.princeton.edu/en/documents/3243/",
+    "terms": "文献索引。配图仅按独立素材清单分发。"
+  },
+  {
+    "id": "atlas.pgp4441",
+    "title": "普林斯顿藏经库项目 · 旅途损失的书信",
+    "url": "https://geniza.princeton.edu/en/documents/4441/",
+    "terms": "文献索引。配图仅按独立素材清单分发。"
+  },
+  {
+    "id": "atlas.pgp5302",
+    "title": "普林斯顿藏经库项目 · 亚历山大来信与面包价格",
+    "url": "https://geniza.princeton.edu/en/documents/5302/",
+    "terms": "文献索引。配图仅按独立素材清单分发。"
+  },
+  {
+    "id": "atlas.pgp6624",
+    "title": "普林斯顿藏经库项目 · 福斯塔特房产份额契约",
+    "url": "https://geniza.princeton.edu/en/documents/6624/",
+    "terms": "文献索引。配图仅按独立素材清单分发。"
+  },
+  {
+    "id": "atlas.scroll",
+    "title": "故宫博物院 · 张择端《清明上河图》",
+    "url": "https://www.dpm.org.cn/collection/paint/228226.html",
+    "terms": "文献索引。配图仅按独立素材清单分发。"
+  },
+  {
+    "id": "atlas.tower",
+    "title": "开封市顺河回族区政府 · 开封铁塔",
+    "url": "https://www.shunhequ.gov.cn/kfsshhzqwz/c00173/pc/content/content_1876531828957724672.html",
+    "terms": "文献索引。配图仅按独立素材清单分发。"
+  },
+  {
+    "id": "atlas.walls",
+    "title": "埃及旅游和文物部 · 开罗城墙",
+    "url": "https://egymonuments.gov.eg/en/monuments/the-walls-of-cairo",
+    "terms": "文献索引。配图仅按独立素材清单分发。"
+  },
+  {
+    "id": "atlas.watch",
+    "title": "清华报刊 · 水运仪象台",
+    "url": "https://qhbk.tsinghua.edu.cn/xqh/2025-03/07/content_99184025.html",
+    "terms": "文献索引。配图仅按独立素材清单分发。"
+  },
+  {
     "id": "battle",
     "title": "Tristan Hotham · Every battle in history / Wikidata",
     "url": "https://github.com/Tristan-Hotham/every-battle",

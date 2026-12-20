@@ -2,6 +2,7 @@
 import bz2, csv, gzip, hashlib, json, sqlite3, zipfile
 from pathlib import Path
 import openpyxl
+from foundation import build as build_foundation
 
 ROOT = Path(__file__).resolve().parents[1]
 S, D = ROOT/'sources', ROOT/'data'
@@ -139,9 +140,10 @@ for c in claims:
 for table,mapping in read('connections.json').items():
     for key,targets in mapping.items():
         for target in targets: put(table,key,target)
+build_foundation(db)
 assert not sql('pragma foreign_key_check').fetchall()
 db.commit()
 db.close()
 temp.replace(D/'meanwhile.sqlite')
-(D/'sha256.txt').write_text(''.join(hashlib.sha256(p.read_bytes()).hexdigest()+'  '+str(p.relative_to(ROOT))+'\n' for p in sorted(S.rglob('*')) if p.is_file()))
+(D/'sha256.txt').write_text(''.join(hashlib.sha256(p.read_bytes()).hexdigest()+'  '+str(p.relative_to(ROOT))+'\n' for p in sorted(S.rglob('*')) if p.is_file() and not p.name.startswith('.')))
 print('Built database')

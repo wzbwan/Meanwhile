@@ -11,6 +11,7 @@ playwright-report/
 *.log
 data/*.sqlite*
 data/*.building
+data/*.building-*
 data/slices/
 sources/*.csv
 sources/*.gz

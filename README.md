@@ -2,9 +2,19 @@
 
 转动地球，看看同一年里世界各地发生了什么。
 
+[第一阶段交付与数据说明](docs/places.md) · [实施计划](docs/roadmap.md) · [图鉴采集表](docs/pilot.md) · [双屏对照交互草图](docs/compare-study.html)（下载后用浏览器打开，独立于当前应用）
+
 ![公元1021年的北宋、同时期的亚洲与世界地图](docs/preview.png)
 
 首次打开定位到公元 1021 年的北宋。点击地球上的金色标记，或使用「下一处」，可以保持年份不变，在 20 个精选地区之间切换。青色方点对应历史事件和中文专题。点击「同期对比」可以查看两个社会样本的技术记录和证据状态。
+
+## v0.3 地方档案
+
+进入「地方档案」，选择开封或开罗。拖动 1000–1150 年的时间轴，查看当年记录、周边材料和时期参照。也可直接选择衣着、居住、饮食、出行、军事或先进器物，跨年代阅读该主题。点击「在地球查看」后，换年仍保留地点。20 个固定地点都可定位，其中两地有首批专题资料。
+
+![开罗档案中不同来源和年代的衣着资料](docs/places.png)
+
+收录 30 条六主题初编材料、5 条城市沿革及 8 张开放馆藏照片。图像与署名见[素材清单](sources/atlas/assets.json)，逐条时空适用范围与出处见[采集原表](sources/atlas/claims.psv)。[覆盖报告](data/foundation.json)逐地区列出本地、周边、时代参照与图像数量。
 
 ## 快速启动
 
@@ -32,7 +42,7 @@ npm run dev
 |---|---|
 | app、components、lib | Next.js 16、React 19、TypeScript。Three.js 与 WebGL2 正射投影、疆域纹理、标签与拾取，无 WebGL2 环境使用低分辨率 Canvas |
 | api/main.py | FastAPI 只读服务，按年份读取 SQLite。接口见 [本地 OpenAPI 文档](http://127.0.0.1:8121/docs) |
-| scripts | 数据构建、压缩、导出、核验和服务启动 |
+| scripts | 数据构建、压缩、导出、核验和服务启动。地点扩展见 [foundation.sql](scripts/foundation.sql) |
 | data/atlas.sqlite.xz | 公开版运行库。首次启动解压为 atlas.sqlite。若本机已有 meanwhile.sqlite，优先读取完整研究库 |
 | sources | 编辑资料、出处及许可说明。外部原始批量文件保留在本机 |
 | tests | 历史边界、同期人物、时间精度、冲突证据和独立运行库检查 |
@@ -52,9 +62,9 @@ Git 版包含全部年份的基础疆域、同期人物、事件、技术样本�
 
 [NASA Earth Observatory · Blue Marble Next Generation](https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-topography-bathymetry/) 提供 [2004 年 8 月地形与海底地貌纹理](public/images/earth.jpg)，仅作现代地理参考。原始影像由 NASA 团队制作，应用另行着色并叠加历史数据。北宋卡片使用[生成式插画与提示词](docs/illustration.md)，王安石的补充生平见[苏州市地方志编纂委员会办公室](https://dfzb.suzhou.gov.cn/dfzb/szdq/202512/9ef47e38b15f4f64856ef0a58e01e0bc.shtml)。
 
-## 世界历史数据集 v0.1
+## 原有全球数据集 v0.1
 
-本批次采用全球基础数据加重点年份编辑的方式。13 个切片各有中文条目，共 45 条。1021 年另有 20 个地区的中文资料。其余年份尚未逐地区编写，批量条目保留大量英文原名。上表所述运行库由这些数据按应用需要筛选生成。
+原有导览采用全球基础数据加重点年份编辑的方式。13 个切片各有中文条目，共 45 条。1021 年另有 20 个地区的中文资料。批量条目保留大量英文原名。地点档案独立存储，新增记录与旧版导览分开统计。
 
 ## 覆盖与证据
 

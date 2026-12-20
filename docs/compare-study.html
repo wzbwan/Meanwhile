@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>同时代 · 双屏对照交互草图</title>
+<style>
+:root {
+  color-scheme: dark;
+  --ink: #f6f0df;
+  --mute: #a5b6bf;
+  --line: #b4cae22c;
+  --gold: #efc884;
+  --book: 'Songti SC', 'STSong', 'Noto Serif CJK SC', serif;
+}
+* { box-sizing: border-box }
+body {
+  margin: 0; min-height: 100svh;
+  font: 15px/1.65 'PingFang SC', 'Microsoft Yahei', sans-serif;
+  color: var(--ink); background: radial-gradient(ellipse at 50% 30%, #132636, #070f19 78%);
+}
+main { width: min(1160px, 93%); margin: auto; padding: clamp(14px,5vh,60px) 0 18px }
+h1, h2, p { margin: 0 }
+header, nav, footer, .row, .buttons { display: flex; align-items: center; justify-content: space-between; gap: 10px }
+header { padding-bottom: 17px; border-bottom: 1px solid var(--line); margin-bottom: 24px }
+h1 { font: 600 25px var(--book); letter-spacing: 3px }
+h1 small { font: italic 19px Georgia; letter-spacing: .4px; color: var(--gold) }
+.muted, footer, .region { font-size: 13px; color: var(--mute) }
+button, select { font: inherit; color: inherit; cursor: pointer; border: 1px solid var(--line); border-radius: 8px; background: #101e2a; padding: 7px 12px }
+button:hover:not(:disabled), select:hover { border-color: var(--gold); color: var(--gold) }
+button:disabled { opacity: .4; cursor: default }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px }
+#panels { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; position: relative }
+article { --accent: var(--gold); border: 1px solid var(--line); border-radius: 14px; background:#101c29; display:flex; flex-direction:column; min-width:0 }
+article + article { --accent: #8dd6cc }
+.cover { position:relative; isolation: isolate; padding: 28px 6%; min-height: 152px; border-bottom: 1px solid var(--line); overflow: hidden; border-radius: 13px 13px 0 0 }
+.cover svg { position:absolute; right:0; bottom:0; height:100%; width:100%; color:var(--accent); z-index:-1 }
+select { margin: 11px 0; padding: 0 10px 0 0; background:transparent; color:var(--ink); border:0; font: 600 clamp(24px, 3.4vw, 43px) var(--book); letter-spacing: .06em }
+option { font: 18px sans-serif; background:#172333 }
+.region { color:var(--ink); letter-spacing:2px }
+.label { color:var(--accent); font-size:13px; letter-spacing:1px }
+#swap { position:absolute; z-index:2; top:56px; left:50%; transform:translateX(-50%); border-radius:50%; width:44px; height:44px; padding:0; font:24px Georgia }
+.now { padding: 23px 6% 17px; flex:1; display:flex; flex-direction:column }
+.now h2 { font: 600 clamp(19px,2.2vw,27px)/1.5 var(--book); margin: 10px 0 6px }
+.now p { font-size:15px; color:#cbd6dc; margin-bottom:15px; min-height: 3.4em; line-height:1.78 }
+.now a { color:var(--accent); margin-top:auto; font-size:13px; align-self:start; text-decoration:underline; text-underline-offset:4px }
+.history h2 { color:#c1cbd3 }
+.ahead { margin:0 6%; padding:14px 0; border:0; border-top:1px solid var(--line); border-radius:0; background:none; text-align:left; font-size:13px; color:var(--mute) }
+.ahead span { color:var(--accent); margin-right:9px }
+.ahead:disabled { opacity:.85 }
+nav { margin:28px 0 18px }
+#readout { font: 36px Georgia; color:var(--gold); font-variant-numeric:tabular-nums }
+#readout small { font:14px sans-serif; margin:0 6px 0 0 }
+#play { color:#101c29; background:var(--gold); min-width:100px }
+#play:hover { color:#101c29; background:#ffdfa1 }
+#clock { display:grid; grid-template-columns:max-content 1fr; align-items:center; column-gap:18px; margin:0 16px 6px 0; font-size:13px }
+#names div { height:32px; line-height:32px; color: var(--gold) }
+#names div+div { color:#8dd6cc }
+#scale { position:relative; height:64px }
+#scale input { position:absolute; z-index:2; inset:0 -9px; width:calc(100% + 18px); height:100%; margin:0; cursor:ew-resize; opacity:0 }
+#scale:focus-within { outline:1px dotted var(--gold) }
+#ticks { position:absolute; inset:0; background:repeating-linear-gradient(to right,#ffffff12 0 1px, transparent 1px calc(100% / 30)) }
+#ticks i { position:absolute; top:74px; color:var(--mute); transform:translateX(-50%); font:14px Georgia }
+.track { position:absolute; width:100%; border-top:1px solid #eac4814a; top:16px; color: var(--gold) }
+.track + .track { top:48px; border-color:#8dd6cc55; color:#8dd6cc }
+.dot { position:absolute; height:10px; width:10px; border-radius:50%; background:currentColor; transform:translate(-50%, -55%); box-shadow:0 0 0 3px #12202d }
+#cursor { position:absolute; top:-3px; bottom:-3px; background:var(--ink); width:2px; pointer-events:none }
+#cursor:before { position:absolute; content:""; top:-2px; left:-4px; height:10px; width:10px; background:inherit; transform:rotate(45deg) }
+footer { margin-top: 52px; color:#91a7b6; flex-wrap:wrap; font-size:12px }
+@media(min-width:741px) and (max-height:800px) {
+  main { padding-top:18px }
+  header { margin-bottom:16px; padding-bottom:12px }
+  .cover { min-height:135px; padding-block:20px }
+  #swap { top:46px }
+  .now { padding-block:15px }
+  nav { margin:16px 0 }
+  footer { margin-top:42px }
+}
+@media(max-width:740px) {
+  main { width:95% }
+  header { margin-bottom:14px; padding-bottom:12px }
+  h1 { font-size:20px } h1 small, .desktop { display:none }
+  .muted,.region,.label { font-size:11px; letter-spacing:0 }
+  #panels { gap:6px }
+  #swap { width:33px; height:33px; top:37px; font-size:19px }
+  .cover { min-height:104px; padding:16px 12px }
+  .cover svg { opacity:.63 }
+  select { font-size:24px; margin: 8px 0 0 }
+  .now { padding:14px 11px }
+  .now p,.now a,.ahead { font-size:13px }
+  .now h2 { font-size:18px }
+  .ahead { padding:10px 0; min-height:65px }
+  .ahead span { display:block }
+  nav { margin:20px 0 }
+  #readout { font-size:29px }
+  #readout small { font-size:12px; margin-right:2px }
+  .buttons {gap:5px}
+  button { padding:7px 9px; font-size:13px }
+  #play { min-width:60px }
+  #ticks i:nth-child(even) { display:none }
+  #clock {column-gap:16px}
+  footer {gap:2px; margin-top:43px}
+}
+</style>
+<main>
+  <header>
+    <h1>同时代 <small>Meanwhile</small></h1>
+    <span class="muted">双屏对照　/　交互草图</span>
+  </header>
+  <section id="panels" aria-label="同年双城对照">
+    <article></article><article></article>
+    <button id="swap" aria-label="左右互换" title="左右互换">⇄</button>
+  </section>
+  <nav aria-label="时间控制">
+    <div id="readout"><small>公元</small><output id="year" for="slider">1021</output></div>
+    <span class="muted desktop">拖动时间轴逐年查看，或沿两地的记录播放</span>
+    <div class="buttons">
+      <button id="prev" aria-label="上一条记录">← <span class="desktop">上一条</span></button>
+      <button id="play">播放</button>
+      <button id="next" aria-label="下一条记录"><span class="desktop">下一条</span> →</button>
+    </div>
+  </nav>
+  <section id="clock" aria-label="同步时间轴">
+    <div id="names"></div>
+    <div id="scale">
+      <div id="ticks"></div><div id="tracks"></div><div id="cursor"></div>
+      <input id="slider" aria-label="左右共同年份" type="range" min="1000" max="1150" step="1" value="1021">
+    </div>
+  </section>
+  <footer><span>试选开封、开罗或益州。标记仅代表收录的记录，空白年份仍可停留。</span><span>装饰图案仅作示意　·　1000 – 1150</span></footer>
+</main>
+<script>
+const source = {
+  song: ['何平 · 传统中国纸币的发展路径','https://www.nopss.gov.cn/n1/2024/0122/c219544-40163919.html'],
+  wards: ['故宫学刊 · 第 373 页','https://img.dpm.org.cn/Uploads/File/2019/11/25/u5ddbb7e042505.pdf#page=32'],
+  tower: ['开封市顺河回族区 · 开封铁塔','https://www.shunhequ.gov.cn/kfsshhzqwz/c00173/pc/content/content_1876531828957724672.html'],
+  mosque: ['埃及旅游和文物部 · 哈基姆清真寺','https://egymonuments.gov.eg/en/monuments/mosque-of-al-hakim-bi-amr-allah'],
+  hakim: ['伊斯玛仪研究所 · 哈基姆传记','https://www.iis.ac.uk/scholarly-contributions/al-hakim-bi-amr-allah/'],
+  walls: ['埃及旅游和文物部 · 开罗城墙','https://egymonuments.gov.eg/en/monuments/the-walls-of-cairo'],
+  aqmar: ['埃及旅游和文物部 · 阿克马尔清真寺','https://egymonuments.gov.eg/en/monuments/al-aqmar-mosque']
+}
+const places = {
+  kaifeng: { name:'开封', area:'黄河中下游', records:[
+    [1008,'在城外增设八厢','开封在外城之外的附郭设立八个厢，管理城市外围。它们与外城内的分区分别计数。','wards'],
+    [1021,'外城划为六厢','开封外城分为六个厢，下辖七十五个坊。把时间拨到 1071 年，可以看到同一范围的分区再次调整。','wards'],
+    [1049,'琉璃塔开始营建','祐国寺塔始建。外壁的褐色琉璃砖远看像铁，因而有了“铁塔”的称呼。','tower'],
+    [1071,'外城恢复四厢','内城和外城分别恢复四厢制。与 1021 年相比，外城从六厢变为四厢，单凭分区数量还无法判断城市规模。','wards']
+  ]},
+  cairo: { name:'开罗', area:'尼罗河下游', records:[
+    [1013,'哈基姆清真寺落成','这座清真寺由阿齐兹在 990 年发起营建，到他的儿子哈基姆统治期间才完工。','mosque'],
+    [1021,'哈基姆在城外失踪','二月，法蒂玛哈里发哈基姆夜间前往开罗附近的穆卡塔姆山，此后没有归来。失踪原因仍有争议。','hakim'],
+    [1087,'下令用石材扩建城墙','开罗原有土坯城墙。巴德尔·贾马利下令扩建并以石材重筑。此处记录的是命令下达的年份。','walls'],
+    [1125,'委建阿克马尔清真寺','法蒂玛哈里发下令建造阿克马尔清真寺。这座建筑后来历经修缮，今天所见包含后世的改动。','aqmar']
+  ]},
+  yizhou: { name:'益州', area:'成都平原', records:[
+    [1023,'设立益州交子务','四川商人使用民间交子已有一段时间。这一年，宋廷设立交子务，管理纸币发行。','song'],
+    [1024,'官交子发行','按何平的研究，官交子在交子务建立的次年发行。民间交子的使用可以追溯到更早。','song']
+  ]}
+}
+const $ = selector => document.querySelector(selector)
+const sides = ['kaifeng','cairo']
+const columns = document.querySelectorAll('article')
+const slider = $('#slider')
+let years, timer
+const pct = y => (y - 1000) / 150 * 100 + '%'
+
+// Decorative relief lines. They encode no geographical data.
+function engraving(key) {
+  const offset = Object.keys(places).indexOf(key) * 3
+  let lines = ''
+  for (let j=0; j<25; j++) {
+    let d=''
+    for (let x=0; x<=600; x+=3) {
+      const k=x/43+offset+j*.045
+      const h=87+j*4+Math.sin(k)*16+Math.cos(k*2+.3)*5+Math.sin(x/87+offset)*22
+      d+=(x?'L':'M')+x+' '+h.toFixed(1)
+    }
+    lines+='<path d="'+d+'" />'
+  }
+  return `<svg viewBox="0 0 600 160" aria-hidden="true" preserveAspectRatio="xMaxYMid slice">
+    <defs><linearGradient id="fade-${key}"><stop stop-color="currentColor" stop-opacity="0" offset=".35"/><stop offset="1" stop-color="currentColor" stop-opacity=".68"/></linearGradient></defs>
+    <circle cx="470" cy="68" r="38" opacity=".18" fill="currentColor"/>
+    <circle cx="470" cy="68" r="46" opacity=".35" stroke="currentColor" fill="none"/>
+    <g fill="none" stroke="url(#fade-${key})" stroke-width=".85">${lines}</g>
+  </svg>`
+}
+function setup() {
+  stop()
+  const pair = sides.map(key => places[key])
+  years = [...new Set(pair.flatMap(p => p.records.map(r => r[0])))].sort((a,b) => a-b)
+  $('#names').innerHTML = pair.map(p => `<div>${p.name}</div>`).join('')
+  $('#tracks').innerHTML = pair.map(p =>
+    `<div class="track">${p.records.map(([y]) => `<b class="dot" style="left:${pct(y)}"></b>`).join('')}</div>`
+  ).join('')
+  columns.forEach((el, i) => {
+    const p=pair[i]
+    const label=i?'右侧':'左侧'
+    const options=Object.entries(places).map(([k, place]) =>
+      `<option value="${k}" ${sides[i]===k?'selected':''}>${place.name}</option>`).join('')
+    el.innerHTML=`<div class="cover">${engraving(sides[i])}
+      <div class="region">${p.area}</div>
+      <select aria-label="${label}地区">${options}</select></div>
+      <div class="now"></div><button class="ahead"></button>`
+    el.querySelector('select').onchange=e=>{
+      const key=e.target.value
+      if (sides[1-i] === key) sides[1-i]=sides[i]
+      sides[i]=key
+      setup()
+      el.querySelector('select').focus()
+    }
+  })
+  render()
+}
+function render() {
+  const y=+slider.value
+  $('#year').textContent=y
+  $('#cursor').style.left=pct(y)
+  $('#prev').disabled=y<=years[0]
+  $('#next').disabled=y>=years.at(-1)
+  columns.forEach((el,i)=>{
+    const records=places[sides[i]].records
+    const rec=records.filter(r=>r[0]<=y).at(-1)
+    const next=records.find(r=>r[0]>y)
+    const now=el.querySelector('.now')
+    now.classList.toggle('history',rec?.[0]!==y)
+    if (rec) {
+      const [t,title,body,ref]=rec
+      const [publisher,href]=source[ref]
+      now.innerHTML=`<div class="label">${t===y?'当年记录 · '+y:'当年暂无记录 · 回看 '+t+' 年'}</div>
+        <h2>${title}</h2><p>${body}</p>
+        <a href="${href}" rel="noopener noreferrer" target="_blank">${publisher} ↗</a>`
+    } else {
+      now.innerHTML=`<div class="label">${y} 年</div><h2>当年暂无记录</h2><p>这里尚未收录这一年的材料。下方可跳转至本地下一条记录。</p>`
+    }
+    const btn=el.querySelector('.ahead')
+    btn.disabled=!next
+    btn.innerHTML=next ? `<span>转到 ${next[0]} 年 →</span>${next[1]}`:'本组样本暂无后续记录'
+    btn.onclick=()=>next && go(next[0])
+  })
+}
+function stop() {
+  clearInterval(timer)
+  timer=null
+  $('#play').textContent='播放'
+}
+function go(y) {
+  stop()
+  slider.value=y
+  render()
+}
+function advance() {
+  slider.value=years.find(y=>y>+slider.value) ?? years[0]
+  render()
+  if (+slider.value>=years.at(-1)) stop()
+}
+slider.oninput=()=>go(slider.value)
+$('#swap').onclick=()=>{sides.reverse();setup()}
+$('#prev').onclick=()=>go(years.filter(y=>y<+slider.value).at(-1))
+$('#next').onclick=()=>go(years.find(y=>y>+slider.value))
+$('#play').onclick=()=>{
+  if (timer) return stop()
+  $('#play').textContent='暂停'
+  timer=setInterval(advance,3600)
+  advance()
+}
+for(let y=1000;y<=1150;y+=25) $('#ticks').innerHTML+=`<i style="left:${pct(y)}">${y}</i>`
+setup()
+</script>
+</html>
